@@ -1,0 +1,30 @@
+{
+  "name": "xikan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "喜看英语 · 以「说出口」为终点的英语练习 App（Web/PWA 先行）",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch apps/api/src/server.ts",
+    "dev:web": "npm run dev -w @xikan/web",
+    "build": "npm run build -w @xikan/api && npm run build -w @xikan/web",
+    "start": "node apps/api/dist/server.js",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "db:migrate": "tsx apps/api/src/db/migrate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
